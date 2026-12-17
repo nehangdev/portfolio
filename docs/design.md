@@ -29,7 +29,7 @@ The concept is "the site is a message bus". The hero simulation carries the pers
 - **Fira Code for everything** (changed in Phase 4.5 at Nehang's request, replacing Schibsted Grotesk). It's self-hosted, limited to the Latin character set (36 KB woff2, preloaded), with weights 300–700.
   - A monospace face for a developer's portfolio is a deliberate identity choice. It reads as code-adjacent, and it suits the message-bus theme.
   - Its programming ligatures stay on.
-- Monospace runs wide, so the scale was retuned: a 16px base stepping by a minor third (1.2), giving 13 / 16 / 19.2 / 23 / 27.6 / 33.2 px. The display name is `clamp(2.5rem, 8.5vw, 5.25rem)` at weight 700.
+- Monospace runs wide, so the scale was retuned: a 16px base stepping by a minor third (1.2), giving 13 / 16 / 19.2 / 23 / 27.6 / 33.2 px. The display name is `clamp(2.5rem, 8.5vw, 5.25rem)` at weight 600. Headings are 600 too: hierarchy comes from size, not weight.
 - Body line-height rises to 1.65, since monospace text needs more air. Line length is still capped at 66ch, which in a monospace face is exactly 66 characters.
 - No all-caps labels, no eyebrows.
 
@@ -54,10 +54,8 @@ wrap (max 76rem, 16px gutter on phones)
 ## Motion
 
 - The hero simulation and user-triggered demo interactions animate. Blocks below the fold fade in and lift 16px when first reached (staggered 70ms, never under reduced motion or without JavaScript). Back to top and same-page anchors glide; everything else stays instant.
-- **Calls to action (Phase 4.5):** the two hero buttons use Motion, loaded after the page is interactive.
-  - Once after load, the primary button plays a single attention cue: a pulse and a light sheen, under 2 seconds. It never repeats, so it stays within WCAG 2.2.2, which requires a pause control for anything that moves on its own for more than 5 seconds.
-  - Both buttons have a magnetic pull toward the mouse, a spring on press, and an icon nudge on hover.
-- **Sticky header:** a divider and a reading-progress line appear as you scroll. Both use CSS scroll-driven animation, so there is no JavaScript scroll listener, and they move only when the reader scrolls.
+- **Calls to action (polish pass, Dec 2026):** CSS only. The fill sweeps in on hover or focus and every button scales to 0.97 on press. The earlier ripple, icon nudge, pulse and magnetic pull were removed: they read as template motion and added JavaScript.
+- **Sticky header:** a divider appears once you scroll, using CSS scroll-driven animation, so there is no JavaScript scroll listener. The reading-progress line was removed so the page has one scroll effect plus back-to-top.
 - The simulation stops when you pause it, when the tab is hidden, or when the system asks for reduced motion. With reduced motion it is replaced by the static diagram.
 - The static diagram is also the prerendered placeholder and the no-JavaScript view. It shares a fixed-height frame with the live simulation, so swapping one for the other causes no layout shift.
 

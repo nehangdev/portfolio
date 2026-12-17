@@ -15,6 +15,7 @@
     font-family: var(--font-sans);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
 
@@ -22,12 +23,13 @@
     font-size: var(--text-base);
     line-height: 1.65;
     background: var(--paper);
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3 {
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.01em;
     text-wrap: balance;
@@ -110,6 +112,15 @@
 
   .measure > * + * {
     margin-top: 1em;
+  }
+
+  /* Text keeps the 66ch measure; code samples use the full content lane. */
+  .measure-wide {
+    max-width: none;
+  }
+
+  .measure-wide > :not(app-code-block) {
+    max-width: 66ch;
   }
 
   .btn {
@@ -331,30 +342,15 @@
   }
 
   .mobile-nav::backdrop {
-    background: rgb(0 0 0 / 0.45);
+    background: var(--scrim);
   }
 
-  .scroll-progress {
-    display: none;
-  }
-
-  /* A divider under the header once the page scrolls, and a reading-progress line. CSS only. */
+  /* A divider under the header once the page scrolls. CSS only. */
   @supports (animation-timeline: scroll()) {
     .site-header {
       animation: header-divider linear both;
       animation-timeline: scroll(root);
       animation-range: 0 4rem;
-    }
-
-    .scroll-progress {
-      display: block;
-      position: absolute;
-      inset: auto 0 -1px 0;
-      height: 2px;
-      background: var(--queue);
-      transform-origin: 0 50%;
-      animation: scroll-progress linear both;
-      animation-timeline: scroll(root);
     }
   }
 
@@ -369,18 +365,11 @@
       border-bottom-color: var(--rule);
     }
   }
-
-  @keyframes scroll-progress {
-    from {
-      transform: scaleX(0);
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* Scroll-linked, so it moves only when the reader scrolls. Keep its full range. */
-  .site-header,
-  .scroll-progress {
+  .site-header {
     animation-duration: auto !important;
   }
 }
@@ -388,7 +377,7 @@
 @layer components {
   /*
    * Outlined call to action (after the reference): the fill sweeps in from the left on hover or
-   * focus and the text inverts. CtaMotion adds the press ripple.
+   * focus and the text inverts. The shared .btn:active rule gives the press.
    */
   .btn-cta {
     position: relative;
@@ -422,18 +411,10 @@
     transform: scaleX(1);
   }
 
-  /* Content sits above the ripple, which sits above the fill. */
-  .btn-cta > :not(.cta-ripple) {
+  /* Content sits above the fill. */
+  .btn-cta > * {
     position: relative;
     z-index: 1;
-  }
-
-  .cta-ripple {
-    position: absolute;
-    z-index: 0;
-    border-radius: 50%;
-    background: currentColor;
-    pointer-events: none;
   }
 }
 
@@ -596,7 +577,7 @@
 
   .gitlog-node {
     color: var(--syn-tag);
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
   }
 
@@ -682,7 +663,6 @@
     border-radius: 8px;
     background: var(--paper-raised);
     color: var(--ink);
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
     /* Closed state; [open] below. Transitions run both ways, so closing fades out too. */
     opacity: 0;
     translate: 0 -0.5rem;
@@ -706,7 +686,7 @@
   }
 
   .palette::backdrop {
-    background: rgb(0 0 0 / 0);
+    background: transparent;
     transition:
       background-color var(--dur-base) var(--ease-standard),
       overlay var(--dur-base) allow-discrete,
@@ -714,12 +694,12 @@
   }
 
   .palette[open]::backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: var(--scrim);
   }
 
   @starting-style {
     .palette[open]::backdrop {
-      background: rgb(0 0 0 / 0);
+      background: transparent;
     }
   }
 
@@ -782,7 +762,6 @@
     pointer-events: none;
     transition:
       translate var(--dur-fast) var(--ease-standard),
-      height var(--dur-fast) var(--ease-standard),
       opacity var(--dur-fast) var(--ease-standard);
   }
 

@@ -19,13 +19,12 @@ import {
 import { SmoothScroll } from './core/smooth-scroll';
 import { Theme } from './core/theme';
 import { CommandPalette } from './ui/command-palette';
-import { CtaMotion } from './ui/cta-motion';
 import { consoleGreeting, footer, nav, palette } from '../content/pages';
 import { profile } from '../content/profile';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, CommandPalette, CtaMotion],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, CommandPalette],
   host: { '(document:keydown)': 'onShortcut($event)' },
   viewProviders: [
     provideIcons({
@@ -53,7 +52,7 @@ import { profile } from '../content/profile';
 
     <header class="site-header sticky top-0 z-40 border-b border-transparent">
       <div class="wrap flex h-16 items-center gap-x-6">
-        <a routerLink="/" class="mr-auto font-bold text-ink no-underline">{{ profile.name }}</a>
+        <a routerLink="/" class="mr-auto font-semibold text-ink no-underline">{{ profile.name }}</a>
 
         <nav [attr.aria-label]="nav.label" class="hidden sm:block">
           <ul class="flex gap-6">
@@ -80,11 +79,8 @@ import { profile } from '../content/profile';
             [attr.download]="profile.resumeFileName"
             [attr.aria-label]="nav.resumeLabel"
             class="btn btn-cta mr-2 hidden min-h-9 px-3 py-1 text-sm md:inline-flex"
-            appCta="download"
           >
-            <span data-cta-icon class="inline-flex"
-              ><ng-icon name="tablerDownload" size="1.1rem" aria-hidden="true"
-            /></span>
+            <ng-icon name="tablerDownload" size="1.1rem" aria-hidden="true" />
             <span>{{ nav.resume }}</span>
           </a>
           <a
@@ -92,12 +88,9 @@ import { profile } from '../content/profile';
             [attr.download]="profile.resumeFileName"
             [attr.aria-label]="nav.resumeLabel"
             [title]="nav.resumeLabel"
-            class="icon-btn relative overflow-hidden md:hidden"
-            appCta="download"
+            class="icon-btn md:hidden"
           >
-            <span data-cta-icon class="inline-flex"
-              ><ng-icon name="tablerDownload" size="1.35rem" aria-hidden="true"
-            /></span>
+            <ng-icon name="tablerDownload" size="1.35rem" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -136,12 +129,11 @@ import { profile } from '../content/profile';
           </button>
         </div>
       </div>
-      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <nav id="mobile-nav" #menu popover [attr.aria-label]="nav.label" class="mobile-nav">
       <div class="flex items-center justify-between">
-        <span class="font-bold">{{ profile.name }}</span>
+        <span class="font-semibold">{{ profile.name }}</span>
         <button
           type="button"
           popovertarget="mobile-nav"
@@ -192,11 +184,8 @@ import { profile } from '../content/profile';
         [attr.aria-label]="nav.backToTop"
         [title]="nav.backToTop"
         class="back-to-top"
-        appCta="up"
       >
-        <span data-cta-icon class="inline-flex"
-          ><ng-icon name="tablerArrowUp" size="1.35rem" aria-hidden="true"
-        /></span>
+        <ng-icon name="tablerArrowUp" size="1.35rem" aria-hidden="true" />
       </a>
     </div>
 

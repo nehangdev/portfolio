@@ -80,7 +80,7 @@ export const footer = {
 };
 
 export const home = {
-  actions: { work: 'Read the case studies' },
+  actions: { work: 'Read the case studies', contact: 'Email me' },
   intro: {
     heading: 'In short',
     /** The intro is shown as an editor file. See ui/markup-panel.ts. */
@@ -107,9 +107,8 @@ export const home = {
   howIWork: {
     heading: 'How I work',
     paragraphs: [
-      'At Veloxcore I architect and lead end-to-end delivery, and I lead a sub-team of three. I run sprint planning, review code, mentor the developers on the team, and talk with client stakeholders directly.',
-      'I own our Azure DevOps CI/CD, and introduced Docker-based builds so that every project deploys the same way.',
-      'Testing is a large part of how I work. I write Selenium regression suites, and I built an internal framework that generates Playwright tests from plain-language scenarios.',
+      'I run sprint planning, review code, mentor the developers on my team, and talk with client stakeholders directly.',
+      'I introduced Docker-based builds so that every project deploys the same way.',
       'Day to day I work with AI tools such as GitHub Copilot, Microsoft Copilot and Claude Code, and pick the model to fit the task.',
     ],
   },
