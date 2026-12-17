@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Nehang Shah',
   role: 'Senior Full-Stack Engineer',
-  tagline: 'Full-stack engineer | .NET and Azure behind it, Angular in front.',
+  tagline: 'Senior full-stack engineer: .NET and Azure behind it, Angular in front',
   location: 'Ahmedabad, India',
   siteUrl: 'https://nehang.is-a.dev',
   resumeUrl: '/resume.pdf', // Global version, no phone number.

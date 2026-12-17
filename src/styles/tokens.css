@@ -11,6 +11,8 @@
   --dur-slow: 600ms; /* scroll reveals */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* fast start, long gentle settle */
+  /* Dims the page behind the mobile menu and the command palette, in both themes. */
+  --scrim: rgb(0 0 0 / 0.5);
 
   color-scheme: light;
   --paper: #e7ecef;

@@ -73,7 +73,7 @@ function flatten(b: Block): FlatBlock {
 
       @for (section of sections; track section.heading) {
         <section appLane [heading]="section.heading">
-          <div class="measure">
+          <div class="measure measure-wide">
             @for (b of section.blocks; track $index) {
               @switch (b.type) {
                 @case ('p') {

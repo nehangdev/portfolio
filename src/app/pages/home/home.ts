@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { tablerArrowRight } from '@ng-icons/tabler-icons';
 import { Lane } from '../../ui/lane';
-import { CtaMotion } from '../../ui/cta-motion';
 import { MarkupPanel } from '../../ui/markup-panel';
 import { Reveal } from '../../ui/reveal';
 import { Contact } from './contact';
@@ -22,32 +21,21 @@ function shortHash(text: string): string {
 }
 
 @Component({
-  imports: [
-    RouterLink,
-    NgIcon,
-    Lane,
-    CtaMotion,
-    MarkupPanel,
-    Contact,
-    QueueSim,
-    QueueDiagram,
-    Reveal,
-  ],
+  imports: [RouterLink, NgIcon, Lane, MarkupPanel, Contact, QueueSim, QueueDiagram, Reveal],
   viewProviders: [provideIcons({ tablerArrowRight })],
   template: `
     <div class="wrap">
       <section aria-labelledby="h-hero" class="pb-14 pt-8 sm:pt-14">
-        <h1 id="h-hero" class="text-display font-bold leading-none tracking-[-0.03em]">
+        <h1 id="h-hero" class="text-display font-semibold leading-none tracking-[-0.03em]">
           {{ profile.name }}
         </h1>
         <p class="mt-4 text-lg text-ink-muted sm:text-xl">{{ profile.tagline }}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a routerLink="/" fragment="work" class="btn btn-cta" appCta="arrow">
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a routerLink="/" fragment="work" class="btn btn-cta">
             <span>{{ home.actions.work }}</span>
-            <span data-cta-icon class="inline-flex"
-              ><ng-icon name="tablerArrowRight" size="1.2rem" aria-hidden="true"
-            /></span>
+            <ng-icon name="tablerArrowRight" size="1.2rem" aria-hidden="true" />
           </a>
+          <a routerLink="/" fragment="contact">{{ home.actions.contact }}</a>
         </div>
 
         <div class="mt-12">
@@ -153,7 +141,7 @@ function shortHash(text: string): string {
         </div>
       </section>
 
-      <section appLane [heading]="home.contact.heading">
+      <section appLane id="contact" [heading]="home.contact.heading">
         <app-contact />
       </section>
     </div>

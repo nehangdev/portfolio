@@ -86,17 +86,11 @@ test('site text is set in Fira Code', async ({ page }) => {
 });
 
 test.describe('call-to-action motion', () => {
-  test('pressing a call to action draws a ripple', async ({ page, isMobile }) => {
-    test.skip(isMobile, 'pointer press; the header icon button is checked on desktop');
+  test('the hero links to the contact section', async ({ page }) => {
     await page.goto('/');
-    const cta = page.getByRole('link', { name: 'Read the case studies' });
-    const box = (await cta.boundingBox())!;
-    await page.mouse.move(box.x + 20, box.y + box.height / 2);
-    await page.waitForTimeout(1500); // Motion loads after the page is interactive
-    await page.mouse.down();
-    await expect(page.locator('.cta-ripple')).toHaveCount(1);
-    await page.mouse.up();
-    await expect(page.locator('.cta-ripple')).toHaveCount(0, { timeout: 2000 });
+    await page.getByRole('link', { name: 'Email me' }).click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.getByRole('heading', { name: 'Contact' })).toBeInViewport();
   });
 
   test('the résumé is one click away in the header on every page', async ({ page }) => {
